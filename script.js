@@ -1,7 +1,10 @@
 const list = document.querySelector(".container");
 const btnAdd = document.querySelector(".btn__add-note");
 const ul = document.querySelector(".ul");
-const deleteBtn = document.querySelector(".delete__btn");
+const input = document.querySelector(".input");
+const inputText = input.value;
+
+const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 function addtask() {
   let input = document.querySelector(".input");
@@ -10,6 +13,7 @@ function addtask() {
   if (!checkInput(inputText)) {
     return;
   }
+
   let li = document.createElement("li");
   li.className = "note";
   let textNode = document.createTextNode(inputText);
@@ -18,8 +22,12 @@ function addtask() {
   groupForBtn.appendChild(createDeleteBtn());
   li.appendChild(textNode);
   li.appendChild(groupForBtn);
-
   ul.prepend(li);
+
+  const task = { text: inputText, completed: false };
+  tasks.push(task);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  console.log(tasks);
   input.value = "";
 }
 
@@ -57,3 +65,31 @@ function checkInput(inputText) {
     return true;
   }
 }
+
+ul.addEventListener("click", removeLi);
+
+function removeLi(e) {
+  const deleteBtn = e.target.closest(".delete__btn");
+
+  if (deleteBtn) {
+    const li = deleteBtn.closest("li");
+    if (li) {
+      li.remove();
+    }
+  }
+}
+
+ul.addEventListener("click", readyBtn);
+
+function readyBtn(e) {
+  const readyBtn = e.target.closest(".ready__btn");
+
+  if (readyBtn) {
+    const li = readyBtn.closest("li");
+    if (li) {
+      li.classList.toggle("li__done");
+    }
+  }
+}
+
+function renderTask() {}

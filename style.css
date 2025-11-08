@@ -80,3 +80,8 @@ body {
   display: flex;
   gap: 20px;
 }
+
+.li__done {
+  border: 1px solid green;
+  border-radius: 10px;
+}
