@@ -33,6 +33,12 @@ body {
   background-color: antiquewhite;
   width: 100%;
 }
+.ul {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
 .area__note {
   display: flex;
   gap: 10px;

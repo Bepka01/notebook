@@ -6,6 +6,8 @@ const inputText = input.value;
 
 const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
+renderList();
+
 function addtask() {
   let input = document.querySelector(".input");
   let inputText = input.value;
@@ -16,16 +18,18 @@ function addtask() {
 
   let li = document.createElement("li");
   li.className = "note";
+
   let textNode = document.createTextNode(inputText);
   const groupForBtn = createGroupForBtn();
   groupForBtn.appendChild(createDoneBtn());
   groupForBtn.appendChild(createDeleteBtn());
   li.appendChild(textNode);
   li.appendChild(groupForBtn);
-  ul.prepend(li);
-
   const task = { text: inputText, completed: false };
   tasks.push(task);
+  li.dataset.index = tasks.length - 1;
+  ul.prepend(li);
+
   localStorage.setItem("tasks", JSON.stringify(tasks));
   console.log(tasks);
   input.value = "";
@@ -74,6 +78,9 @@ function removeLi(e) {
   if (deleteBtn) {
     const li = deleteBtn.closest("li");
     if (li) {
+      const index = li.dataset.index;
+      tasks.splice(index, 1);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
       li.remove();
     }
   }
@@ -86,10 +93,40 @@ function readyBtn(e) {
 
   if (readyBtn) {
     const li = readyBtn.closest("li");
+
+    const index = li.dataset.index;
+    const task = tasks[index];
+    task.completed = !task.completed;
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
     if (li) {
       li.classList.toggle("li__done");
     }
   }
 }
 
-function renderTask() {}
+function renderList() {
+  ul.innerHTML = "";
+  for (let i = 0; i < tasks.length; i++) {
+    const task = tasks[i];
+
+    console.log(task.text);
+
+    let li = document.createElement("li");
+    li.className = "note";
+    li.dataset.index = i;
+
+    if (task.completed === true) {
+      li.classList.toggle("li__done");
+    }
+
+    let textNode = document.createTextNode(task.text);
+    const groupForBtn = createGroupForBtn();
+    groupForBtn.appendChild(createDoneBtn());
+    groupForBtn.appendChild(createDeleteBtn());
+    li.appendChild(textNode);
+    li.appendChild(groupForBtn);
+    ul.prepend(li);
+  }
+}
